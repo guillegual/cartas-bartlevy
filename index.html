@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartas a un hermano muerto — Casa Bartlevy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=MedievalSharp&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #d4c5a0;
+            --parchment-dark: #c4b48a;
+            --parchment-light: #e8dcc4;
+            --ink: #2a1a0a;
+            --ink-light: #4a3520;
+            --blood: #8b1a1a;
+            --blood-dark: #5a0f0f;
+            --gold: #c9a84c;
+            --gold-dim: #8a7535;
+            --shadow: rgba(20, 10, 5, 0.8);
+            --bg-dark: #1a0e08;
+            --bg-darker: #0f0805;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-darker);
+            color: var(--ink);
+            font-family: 'IM Fell English', serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Texture overlay for the whole page */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0,0,0,0.03) 2px,
+                    rgba(0,0,0,0.03) 4px
+                );
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: 
+                radial-gradient(ellipse at center, rgba(40, 25, 15, 0.6) 0%, var(--bg-darker) 70%),
+                var(--bg-darker);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="noise"><feTurbulence baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="200" height="200" filter="url(%23noise)" opacity="0.05"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-candle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #ffcc44 0%, #ff8800 40%, transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px 30px rgba(255, 170, 40, 0.15),
+                        0 0 120px 60px rgba(255, 130, 20, 0.08);
+            animation: flicker 3s ease-in-out infinite alternate;
+            top: 35%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            25% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+            50% { opacity: 0.7; transform: translateX(-50%) scale(0.95); }
+            75% { opacity: 0.9; transform: translateX(-50%) scale(1.05); }
+        }
+
+        .hero-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--gold);
+            text-align: center;
+            text-shadow: 
+                0 0 40px rgba(201, 168, 76, 0.3),
+                0 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 0.05em;
+            line-height: 1.3;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: clamp(0.9rem, 2vw, 1.3rem);
+            color: var(--gold-dim);
+            text-align: center;
+            margin-top: 1.5rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 2s ease-out 0.5s both;
+        }
+
+        .hero-line {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+            margin: 2rem auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 2s ease-out 0.8s both;
+        }
+
+        .hero-crest {
+            width: 80px;
+            height: auto;
+            opacity: 0.6;
+            margin-top: 1rem;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 2s ease-out 1s both;
+            filter: sepia(0.5) brightness(0.8);
+        }
+
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold-dim);
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== INTRO SECTION ===== */
+        .intro {
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #1f1209 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .intro-text {
+            max-width: 700px;
+            margin: 0 auto;
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--parchment-dark);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .intro-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== LETTERS SECTION ===== */
+        .letters-section {
+            background: var(--bg-dark);
+            padding: 2rem 0;
+        }
+
+        .letter {
+            max-width: 800px;
+            margin: 4rem auto;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+
+        .letter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Letter number marker */
+        .letter-number {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 0.8rem;
+            color: var(--gold-dim);
+            text-align: center;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+        }
+
+        .letter-header {
+            width: 100%;
+            display: block;
+            max-height: 200px;
+            object-fit: cover;
+        }
+
+        .letter-body {
+            background: 
+                linear-gradient(180deg, 
+                    var(--parchment-dark) 0%, 
+                    var(--parchment) 5%, 
+                    var(--parchment-light) 50%, 
+                    var(--parchment) 95%, 
+                    var(--parchment-dark) 100%
+                );
+            padding: 2.5rem 3.5rem;
+            position: relative;
+            box-shadow: 
+                inset 0 0 80px rgba(120, 90, 50, 0.2),
+                0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Parchment texture effect */
+        .letter-body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><filter id="paper"><feTurbulence baseFrequency="0.04" numOctaves="5" seed="2"/><feColorMatrix type="saturate" values="0"/></filter><rect width="300" height="300" filter="url(%23paper)" opacity="0.08"/></svg>');
+            pointer-events: none;
+        }
+
+        /* Burned/stained edges */
+        .letter-body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 60px rgba(80, 50, 20, 0.3);
+            pointer-events: none;
+        }
+
+        .letter-body p {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.95;
+            color: var(--ink);
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            text-indent: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-body p:first-child {
+            font-size: 1.15rem;
+        }
+
+        .letter-body p:first-child::first-letter {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            margin-right: 0.1em;
+            margin-top: 0.05em;
+            color: var(--blood);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .letter-body .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 2rem;
+            color: var(--ink-light);
+        }
+
+        .letter-footer {
+            width: 100%;
+            display: block;
+            max-height: 180px;
+            object-fit: cover;
+        }
+
+        /* Separator between letters */
+        .letter-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 5rem auto;
+            max-width: 400px;
+            opacity: 0.4;
+        }
+
+        .letter-separator::before,
+        .letter-separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+        }
+
+        .letter-separator span {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold-dim);
+            font-size: 1.2rem;
+        }
+
+        /* ===== CHAPTER INDEX ===== */
+        .chapter-index {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .chapter-index h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold-dim);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-list {
+            list-style: none;
+        }
+
+        .chapter-list li {
+            margin: 1rem 0;
+        }
+
+        .chapter-list a {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            color: var(--parchment-dark);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .chapter-list a:hover {
+            color: var(--gold);
+        }
+
+        .chapter-list .chapter-date {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gold-dim);
+            opacity: 0.5;
+            margin-top: 0.2rem;
+            font-style: normal;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 0.15em;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: var(--bg-darker);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(138, 117, 53, 0.15);
+        }
+
+        .footer-motto {
+            font-family: 'IM Fell English', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--gold-dim);
+            opacity: 0.4;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-house {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-dim);
+            opacity: 0.25;
+            margin-top: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .footer-game {
+            font-family: 'IM Fell English', serif;
+            font-size: 0.7rem;
+            color: var(--parchment-dark);
+            opacity: 0.2;
+            margin-top: 2rem;
+        }
+
+        .footer-game a {
+            color: var(--parchment-dark);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .letter-body {
+                padding: 1.5rem 1.8rem;
+            }
+
+            .letter {
+                margin: 3rem 1rem;
+            }
+
+            .letter-body p {
+                font-size: 0.95rem;
+                line-height: 1.85;
+            }
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero-candle"></div>
+        <h1 class="hero-title">Cartas a un<br>hermano muerto</h1>
+        <div class="hero-line"></div>
+        <p class="hero-subtitle">Crónica epistolar de la Casa Bartlevy</p>
+        <p class="hero-scroll-hint">❧ Desplázate para leer ❧</p>
+    </section>
+
+    <!-- ===== INTRO ===== -->
+    <section class="intro">
+        <div class="intro-text fade-section">
+            Żyrardów, Mazovia. Año 813 del Señor.<br><br>
+            Gladwin Bartlevy, noble sajón exiliado en tierras eslavas,<br>
+            escribe a su hermano Wulfric cartas que nunca recibirán respuesta.<br><br>
+            Lo que sigue es la historia de una familia rota,<br>
+            una herencia en disputa y un hombre que aprendió<br>
+            que la sangre puede ser lazo y condena a partes iguales.
+        </div>
+    </section>
+
+    <!-- ===== CHAPTER INDEX ===== -->
+    <nav class="chapter-index fade-section">
+        <h2>❧ Índice ❧</h2>
+        <ul class="chapter-list">
+            <li>
+                <a href="#carta-1">Carta I — Las brasas de la chimenea</a>
+                <span class="chapter-date">Otoño del año 813</span>
+            </li>
+            <li>
+                <a href="#carta-2">Carta II — Tres líneas</a>
+                <span class="chapter-date">Invierno del año 813</span>
+            </li>
+            <li>
+                <a href="#carta-3">Carta III — Donde no hay nada</a>
+                <span class="chapter-date">Final del invierno del año 813</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ===== LETTERS ===== -->
+    <section class="letters-section">
+
+        <!-- CARTA I -->
+        <article class="letter fade-section" id="carta-1">
+            <div class="letter-number">Carta I — Otoño del año 813</div>
+            <img class="letter-header" src="https://i.ibb.co/5x9bsnDK/cabecera.png" alt="Cabecera">
+            <div class="letter-body">
+                <p>Hermano,</p>
+
+                <p>Escribo junto al fuego que padre mantenía encendido cada noche. La madera crepita igual que siempre pero la silla está vacía. Lo encontró Raisa al amanecer, sentado con la manta sobre las rodillas como si solo se hubiera dormido. Quizá Dios fue piadoso al menos en eso.</p>
+
+                <p>Cuarenta años, Wulfric. Cuarenta años desde que padre cogió a madre de la mano y salió de Sajonia mientras a sus espaldas ardía todo. Yo era niño pero recuerdo el olor. No el del fuego, que ese se olvida, sino el del miedo. Caminamos semanas. Madre dejó de hablar en algún punto entre el Weser y el Oder, y padre fingió no darse cuenta porque detenerse a pensar habría significado no caminar jamás.</p>
+
+                <p>Llegamos a Mazovia sin nada. Padre taló bosques, negoció en un eslavo roto que hacía reír a los niños, y convirtió un claro en algo parecido a un hogar. ¿Recuerdas la primera empalizada? Cuatro troncos mal clavados que se torcían con el viento. "Esto es nuestro", dijo con barro hasta las cejas. "Esto no nos lo quita nadie."</p>
+
+                <p>Luego llegó Marzena, la madre de Raisa. Ella nos dio lo que no teníamos: un lugar en esta tierra. Fue ella quien enseñó a los mazovios que el sajón del bosque no venía a robar sus cosechas sino a plantar las suyas.</p>
+
+                <p>Todo esto lo sabes. Te lo cuento porque necesito recordarlo. Porque ahora la historia de los Bartlevy depende de lo que tú y yo hagamos con ella.</p>
+
+                <p>Seis días desde el funeral y tu sitio estuvo vacío. Los campesinos lo vieron. Raisa no dijo nada, que es su manera de decir todo.</p>
+
+                <p>Sé lo que piensas. Sé lo que dice tu suegro: que soy "demasiado sajón" para gobernar tierras eslavas. Lo he oído. Y cada vez siento algo peor que rabia: tristeza. Porque siempre fuiste el más listo de los dos, Wulfric. No necesitas que un suegro te diga lo que vales.</p>
+
+                <p>Padre no dejó testamento y medio Mazovia lo sabe. Los jefes tribales nos miran como lobos a dos ciervos separados de la manada. Divididos somos presa. Juntos somos un problema que no merece la pena atacar.</p>
+
+                <p>Ven a casa. Siéntate conmigo junto a este fuego. Hablemos como hijos de Aldric. Aún podemos arreglar esto. Aún quedan brasas en la chimenea.</p>
+
+                <p class="signature">Tu hermano,<br>Gladwin</p>
+            </div>
+            <img class="letter-footer" src="https://i.ibb.co/3mrCmdbv/firma.png" alt="Firma Gladwin Bartlevy">
+        </article>
+
+        <div class="letter-separator"><span>✦</span></div>
+
+        <!-- CARTA II -->
+        <article class="letter fade-section" id="carta-2">
+            <div class="letter-number">Carta II — Invierno del año 813</div>
+            <img class="letter-header" src="https://i.ibb.co/5x9bsnDK/cabecera.png" alt="Cabecera">
+            <div class="letter-body">
+                <p>Hermano,</p>
+
+                <p>Envías a un muchacho con un mensaje de tres líneas donde debería haber venido un hombre con la cara descubierta. Tres líneas, Wulfric. Tres líneas para decirme que Żyrardów te pertenece por derecho de alianza, que tu suegro Borislav respalda tu reclamo y que esperas mi "sensatez". Sensatez. La palabra más cobarde que existe cuando la usa alguien que ya ha decidido lo que quiere.</p>
+
+                <p>El muchacho temblaba. No sé si de frío o de vergüenza ajena. Le di pan caliente y un sitio junto al fuego antes de mandarlo de vuelta. No voy a castigar al mensajero por la mezquindad de quien lo envía.</p>
+
+                <p>¿Derecho de alianza? ¿Desde cuándo el matrimonio con la hija de un kniaz pesa más que la sangre del primogénito? Padre nos crió juntos, comimos del mismo pan, dormimos bajo el mismo techo, y ahora me dices que un pacto con Borislav vale más que cuarenta y siete años de hermandad. No te reconozco, Wulfric. O quizá es peor: te reconozco demasiado bien.</p>
+
+                <p>Siempre tuviste esa habilidad. Esa forma de mirar al mundo como un tablero donde las personas son piezas que se mueven según convenga. De niño ya lo hacías. ¿Te acuerdas de cuando convenciste a los hijos del viejo Tadeusz para que robaran miel del colmenar? Tú planeaste todo, ellos se llevaron las picaduras, y tú apareciste después con cara de no saber nada.</p>
+
+                <p>Padre lo veía. Nunca lo dijo con palabras pero yo le vi mirarte con esa expresión que tienen los hombres cuando reconocen en sus hijos algo que les asusta. No le asustaba tu inteligencia. Le asustaba lo que estabas dispuesto a hacer con ella.</p>
+
+                <p>Y ahora lo veo yo. Lo veo en esas tres líneas firmadas con tu nombre pero escritas con la voz de Borislav. Porque esas palabras no son tuyas, hermano. Tú habrías venido, habrías bebido conmigo, habrías gritado lo que piensas mirándome a los ojos. El que me envía mensajeros es otro. Es el yerno de Borislav. Es el hombre que ha dejado que otro le diga quién es.</p>
+
+                <p>Raisa llora por las noches. Cree que no la oigo pero esta casa tiene las paredes que tiene. No llora por padre. Llora por nosotros. Porque nos quiere a los dos con esa ferocidad silenciosa que heredó de Marzena y sabe, como lo sé yo, que esto no va a terminar con palabras.</p>
+
+                <p>Aún estás a tiempo. Ven sin Borislav, sin escolta, sin exigencias. Ven como el hermano que eres. Sentémonos junto a este fuego que se apaga un poco cada noche y hablemos de cómo repartir lo que padre nos dejó sin destruirlo.</p>
+
+                <p>Pero si vas a enviarme otro muchacho con otro pergamino de tres líneas, no lo hagas. Ahórrale el viaje y el frío. Porque la próxima vez no habrá pan caliente junto al fuego. Habrá un hombre viejo y cansado esperándote en la puerta de su casa con todo lo que tiene.</p>
+
+                <p class="signature">Tu hermano, todavía,<br>Gladwin</p>
+            </div>
+            <img class="letter-footer" src="https://i.ibb.co/3mrCmdbv/firma.png" alt="Firma Gladwin Bartlevy">
+        </article>
+
+        <div class="letter-separator"><span>✦</span></div>
+
+        <!-- CARTA III -->
+        <article class="letter fade-section" id="carta-3">
+            <div class="letter-number">Carta III — Final del invierno del año 813</div>
+            <img class="letter-header" src="https://i.ibb.co/5x9bsnDK/cabecera.png" alt="Cabecera">
+            <div class="letter-body">
+                <p>Hermano,</p>
+
+                <p>Te escribo desde una granja abandonada a dos jornadas al sur de lo que hasta ayer era nuestro hogar. Huele a estiércol viejo y a paja mojada y el techo tiene un agujero por el que entra un frío que se mete en los huesos como un clavo. Cayden duerme contra la pared con la espada sobre las rodillas. Tiene razón en no fiarse. Ya nada es de fiar.</p>
+
+                <p>Viniste de noche. Por supuesto que viniste de noche. Los hombres de Borislav cruzaron el río antes del amanecer y cuando desperté al ruido de los cascos ya estaban dentro de la empalizada. No traías tres líneas esta vez, traías doscientos hombres. Mazovios con hachas. Profesionales. Tu suegro no escatimó.</p>
+
+                <p>No luché. Quiero que lo sepas. Cogí a Raisa, desperté a Cayden y salimos por el portón trasero mientras tus hombres entraban por el principal. Raisa no quería irse. Tuve que llevarla casi a rastras mientras repetía tu nombre como si pronunciándolo pudiera detenerte. No te detuvo. Nada te habría detenido porque tú ya no eras tú. Eras el plan de otro hombre ejecutándose con la precisión que solo tiene lo que se ha pensado mucho tiempo.</p>
+
+                <p>Corrimos por el bosque en la oscuridad. Las ramas te golpean la cara como dedos de ciego. El suelo helado se rompe bajo los pies y cada crujido suena como un ejército. Raisa tropezó dos veces. La segunda se hizo sangre en la rodilla y no dijo nada. Se levantó y siguió con esa terquedad muda que tiene cuando decide que llorar es un lujo que no puede permitirse.</p>
+
+                <p>Un viejo al que padre ayudó hace años nos señaló esta granja. "Nadie busca nada donde no hay nada", dijo. Tiene la sabiduría de los que nunca han tenido lo suficiente como para que se lo quiten.</p>
+
+                <p>Cayden quiere volver. Me mira esperando la orden de reunir hombres y marchar. Y yo le miro y veo a un muchacho que no sabe todavía que hay batallas que se ganan y guerras que se pierden y que la diferencia entre ambas es solo el tiempo que tardas en entender cuál es cuál.</p>
+
+                <p>No le he dicho lo que pienso, que es algo más simple y más terrible: que mi hermano me ha quitado la casa donde nacimos y que el único motivo por el que no le odio es porque me enseñaron a rezar por los que me hacen daño. Rezo por ti cada noche, Wulfric. No sé si Dios escucha las oraciones entre dientes apretados, pero son las únicas que me salen.</p>
+
+                <p>Raisa no me habla. Se sienta en una esquina y mira al fuego con los ojos secos. Piensa que debería haber luchado. Lo que no sabe es que no huí por cobardía. Huí porque si me quedaba iba a tener que matarte, y no estaba preparado para eso.</p>
+
+                <p>Todavía no lo estoy. Pero cada noche en esta granja, con este frío y este agujero en el techo por el que entran las estrellas, estoy un poco más cerca.</p>
+
+                <p class="signature">Tu hermano,<br>Gladwin</p>
+            </div>
+            <img class="letter-footer" src="https://i.ibb.co/3mrCmdbv/firma.png" alt="Firma Gladwin Bartlevy">
+        </article>
+
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <p class="footer-motto">Exsul sed non fractus</p>
+        <p class="footer-house">Casa Bartlevy · Żyrardów · Mazovia</p>
+        <p class="footer-game">Una crónica nacida en <a href="https://www.guaranpis.es" target="_blank">Guaranpis</a></p>
+    </footer>
+
+    <!-- ===== SCROLL REVEAL SCRIPT ===== -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
